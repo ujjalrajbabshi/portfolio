@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block body %}
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="Ujjal Rajbanshi home">
+    <img src="{% static 'images/ujjalrajbashi.jpg' %}" alt="logo" class="ur-logo">
+    </a>
+    <nav class="nav-links" data-nav-links aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#api">REST APIs</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> WEB DEVELOPER · NEPAL</div>
+        <h1>I build the web.<br><span class="gradient">You build your business.</span></h1>
+        <p class="hero-copy">I'm <strong>Ujjal Rajbanshi</strong>, a web developer focused on building clean, responsive websites, dependable Django backends, and REST APIs that help ideas become useful digital products.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Start a project</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="pulse"></span><b>Open to projects</b></span>
+          <span>⌘ <b>Python · Django · DRF</b></span>
+          <span>⌖ <b>Nepal, GMT +5:45</b></span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Illustration of a REST API response">
+        <div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">api / response.json</span></div>
+        <div class="terminal-code">
+          <div class="code-comment">// Built with purpose.</div>
+          <div><span class="code-purple">const</span> developer = {</div>
+          <div>&nbsp;&nbsp;name: <span class="code-green">"Ujjal Rajbanshi"</span>,</div>
+          <div>&nbsp;&nbsp;role: <span class="code-green">"Web Developer"</span>,</div>
+          <div>&nbsp;&nbsp;stack: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"Python"</span>, <span class="code-cyan">"Django"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"REST Framework"</span>, <span class="code-cyan">"PostgreSQL"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;build: <span class="code-blue">() =&gt;</span> <span class="code-green">"something useful"</span></div>
+          <div>};</div>
+          <div style="margin-top:12px"><span class="code-comment">// status: </span><span class="code-green">200 OK ✓</span></div>
+        </div>
+        <div class="terminal-bottom"><span>UTF-8</span><span>JSON · 200 OK</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="kicker">What I do</div><h2 class="section-title">Development built around your goals.</h2></div>
+        <p class="section-desc">From a business website to the backend powering an app, I focus on practical solutions that are clear to use and maintain.</p>
+      </div>
+      <div class="cards">
+        {% for service in services %}
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">{% if service.icon == "globe" %}◎{% elif service.icon == "braces" %}{ }{% elif service.icon == "database" %}▤{% else %}⚙{% endif %}</div>
+            <h3>{{ service.title }}</h3><p>{{ service.description }}</p>
+          </article>
+        {% empty %}
+          <article class="card"><div class="card-icon">◎</div><h3>Website Development</h3><p>Responsive, accessible websites designed around your business needs.</p></article>
+          <article class="card"><div class="card-icon">{ }</div><h3>REST API Development</h3><p>Reliable APIs for web and mobile application integrations.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Backend Systems</h3><p>Django applications and PostgreSQL database design.</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="kicker">Selected work</div><h2 class="section-title">Projects with a purpose.</h2></div>
+        <p class="section-desc">A selection of website and API work. Use Django Admin to update project details and links.</p>
+      </div>
+      <div class="cards">
+        {% for project in featured_projects %}
+          <article class="card">
+            <div class="project-top"><span class="project-label">{{ project.category }}</span><span aria-hidden="true" style="color:var(--blue)">↗</span></div>
+            <h3>{{ project.title }}</h3><p>{{ project.summary }}</p>
+            <div class="tags">{% for tech in project.technology_list %}<span class="tag">{{ tech }}</span>{% endfor %}</div>
+            <div class="project-links">
+              {% if project.project_url %}<a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">Live website ↗</a>{% endif %}
+              {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty">No featured projects yet. Add projects in <a class="text-link" href="/admin/">Django Admin</a>.</div>
+        {% endfor %}
+      </div>
+      <p class="small-note">Note: starter entries are examples. Replace descriptions and repository links with verified project details before publishing.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="kicker">My toolkit</div><h2 class="section-title">Tools I use to ship work.</h2></div>
+        <p class="section-desc">A practical stack for building full-stack websites, data-backed applications, and APIs.</p>
+      </div>
+      <div class="skills-wrap">
+        {% for skill in skills %}
+          <div class="skill">
+            <div class="skill-row"><strong>{{ skill.name }}</strong><span>{{ skill.category }}</span></div>
+            <div class="skill-track" role="progressbar" aria-label="{{ skill.name }} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ skill.proficiency }}"><div class="skill-fill" style="width:{{ skill.proficiency }}%"></div></div>
+          </div>
+        {% empty %}
+          <div class="empty">Add your skills in Django Admin.</div>
+        {% endfor %}
+      </div>
+      <p class="small-note">Skill percentages</p>
+      <!-- are editable self-assessments, not certification scores. -->
+    </div>
+  </section>
+
+  <section class="section" id="api">
+    <div class="container api-panel">
+      <div>
+        <div class="kicker">API engineering</div>
+        <h2 class="section-title">Backends that speak clearly.</h2>
+        <p class="section-desc" style="margin-top:17px">I build REST endpoints with predictable JSON, input validation, pagination, and maintainable data models.</p>
+        <div class="api-list">
+          <div class="api-item"><span class="check">✓</span> Django REST Framework</div>
+          <div class="api-item"><span class="check">✓</span> JSON responses and validation</div>
+          <div class="api-item"><span class="check">✓</span> PostgreSQL-backed resources</div>
+          <div class="api-item"><span class="check">✓</span> Browsable API for development</div>
+        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="/api/" target="_blank" rel="noopener">Explore API endpoints ↗</a></div>
+      </div>
+      <div class="api-box">
+        <div class="api-head"><span class="method">GET</span><span>/api/projects/</span></div>
+        <div class="api-body"><span class="code-comment">// Example response</span><br>{<br>&nbsp;&nbsp;<span class="code-cyan">"count"</span>: <span class="code-green">3</span>,<br>&nbsp;&nbsp;<span class="code-cyan">"results"</span>: [<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"title"</span>: <span class="code-green">"Portfolio Project"</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"technologies"</span>: <span class="code-green">"Django, DRF"</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cyan">"featured"</span>: <span class="code-purple">true</span><br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;]<br>}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <div class="kicker">Let's work together</div>
+        <h2 class="section-title">Have a project in mind?</h2>
+        <p class="section-desc" style="margin-top:17px">Tell me what you're planning. Share a few details and I'll have the information needed to follow up.</p>
+        <div class="contact-info">
+          <div class="contact-line"><span class="card-icon">✉</span><div><strong style="display:block;color:var(--text)">Email</strong>info.ujjalrajbashi@gmail.com</div></div>
+          <div class="contact-line"><span class="card-icon">⌖</span><div><strong style="display:block;color:var(--text)">Location</strong>Nepal · Working remotely</div></div>
+          <div class="contact-line"><span class="card-icon">⌘</span><div><strong style="display:block;color:var(--text)">Focus</strong>Websites · REST APIs · Backend systems</div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        {% if messages %}{% for message in messages %}<div class="message {% if message.tags == 'error' %}error{% endif %}" role="status">{{ message }}</div>{% endfor %}{% endif %}
+        <form action="{% url 'contact' %}" method="post">
+          {% csrf_token %}
+          <div class="sr-only" aria-hidden="true">{{ form.website }}</div>
+          <div class="form-grid">
+            <div class="field"><label for="{{ form.name.id_for_label }}">Your name</label>{{ form.name }}</div>
+            <div class="field"><label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}</div>
+            <div class="field field-full"><label for="{{ form.subject.id_for_label }}">Subject</label>{{ form.subject }}</div>
+            <div class="field field-full"><label for="{{ form.message.id_for_label }}">Project details</label>{{ form.message }}</div>
+            {% if form.errors %}<div class="field-full" style="color:#fda4af;font-size:.8rem">{{ form.errors }}</div>{% endif %}
+            <div class="field-full"><button class="btn btn-primary" type="submit">Send inquiry <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <p class="form-note">Your message is stored securely in the site's database for follow-up. Please don't include passwords or sensitive personal information.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#home">
+      <img src="{% static 'images/ujjalrajbashi.jpg' %}" alt="logo" class="ur-logo">
+    </a>
+    <span>© 2024 Ujjal Rajbanshi. Built with Django.</span>
+    <div class="footer-links"><a href="/api/">API</a><a href="/sitemap.xml">Sitemap</a><a href="/admin/">Admin</a></div>
+  </div>
+</footer>
+{% endblock %}

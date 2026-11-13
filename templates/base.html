@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  {% block meta %}
+  <title>{% block title %}Ujjal Rajbanshi | Web Developer & REST API Engineer{% endblock %}</title>
+  <meta name="description" content="{% block description %}Ujjal Rajbanshi builds responsive websites, Django applications, and REST APIs for businesses in Nepal and beyond.{% endblock %}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ujjal Rajbanshi">
+  <meta property="og:title" content="Ujjal Rajbanshi | Web Developer & REST API Engineer">
+  <meta property="og:description" content="Web development, Django backends, and REST API solutions.">
+  <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+  <meta name="twitter:card" content="summary">
+  {% endblock %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2360a5fa'/%3E%3Ctext x='50%25' y='56%25' font-size='18' text-anchor='middle' fill='%23070b14' font-family='monospace'%3EUR%3C/text%3E%3C/svg%3E">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% block body %}{% endblock %}
+  <script>
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+    const navLinks = document.querySelector('[data-nav-links]');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+    }
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

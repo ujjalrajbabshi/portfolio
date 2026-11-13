@@ -1,0 +1,13 @@
+portfolio/
+├── manage.py
+├── requirements.txt
+├── .env.example
+├── README.md
+├── portfolio/             # Django settings, URLs, WSGI/ASGI
+├── core/                  # Models, forms, views, DRF API, admin, seed command
+│   ├── migrations/
+│   └── management/commands/seed_portfolio.py
+├── templates/
+│   ├── base.html
+│   └── core/home.html
+└── static/css/site.css
