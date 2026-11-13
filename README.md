@@ -94,6 +94,10 @@ Example contact payload:
 
 The contact endpoint validates and stores inquiries. It does not send email by default; configure an email backend if you want notification emails. Apply rate limiting at the reverse proxy or add a production throttling policy before exposing it publicly.
 
+## Continuous integration
+
+GitHub Actions runs on pushes to `main` and pull requests. The workflow installs `requirements.txt` with pip, checks the Django configuration and migrations, and runs the Django test suite.
+
 ## Customization
 
 1. Sign in to `/admin/`.
