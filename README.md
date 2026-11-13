@@ -98,6 +98,17 @@ The contact endpoint validates and stores inquiries. It does not send email by d
 
 GitHub Actions runs on pushes to `main` and pull requests. The workflow installs `requirements.txt` with pip, checks the Django configuration and migrations, and runs the Django test suite.
 
+## Deploy on Render
+
+This repository includes a Render Blueprint for a free web service. It uses an external PostgreSQL database so your data is not tied to Render's temporary free database. The free web service may spin down when idle.
+
+1. Push this repository to GitHub and create a new Blueprint in the Render dashboard from the repository.
+2. Set the Blueprint's `DATABASE_URL` to your PostgreSQL connection string. The database name can be `ujjalportfolio_db`; keep the complete URL private and do not commit it.
+3. Set `DJANGO_ALLOWED_HOSTS` to the Render hostname (and any custom domains), and `SITE_URL` to the canonical HTTPS URL.
+4. Optionally set `CONTACT_EMAIL`. Render generates `DJANGO_SECRET_KEY`; the Blueprint sets `DJANGO_DEBUG=False`.
+
+The service collects static files during build and applies migrations on startup. The database provider must allow connections from Render and support SSL. After deployment, create an admin user using the service's Shell with `python manage.py createsuperuser`.
+
 ## Customization
 
 1. Sign in to `/admin/`.
